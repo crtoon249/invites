@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دعوتي – صانع دعوات الزواج</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  --page:#f6f4f1;--panel:#fff;--text:#1d2a27;--muted:#5d6b67;--line:#d9d4cc;--brand:#14574b;--brand-ink:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#101615;--panel:#18211f;--text:#e9efec;--muted:#9fb0aa;--line:#2c3a37;--brand:#4fb59f;--brand-ink:#0b1412}}
+:root[data-theme="dark"]{--page:#101615;--panel:#18211f;--text:#e9efec;--muted:#9fb0aa;--line:#2c3a37;--brand:#4fb59f;--brand-ink:#0b1412}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--page);color:var(--text);font-family:"Tajawal",Tahoma,"Segoe UI",sans-serif;line-height:1.7}
+header{padding:26px 20px 6px;max-width:1060px;margin:auto}
+header h1{font-family:"Amiri","Traditional Arabic",serif;font-size:2rem;margin:0}
+header p{margin:2px 0 0;color:var(--muted)}
+main{max-width:1060px;margin:auto;padding:14px 20px 40px;display:grid;gap:24px;grid-template-columns:1fr}
+@media(min-width:860px){main{grid-template-columns:400px 1fr;align-items:start}.preview{position:sticky;top:16px}}
+form{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:14px}
+label{display:grid;gap:4px;font-weight:500;font-size:.95rem}
+input,textarea{font:inherit;color:var(--text);background:var(--page);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+textarea{resize:vertical;min-height:84px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:500;font-size:.95rem;margin-bottom:6px;padding:0}
+.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.swatch{position:relative;border:2px solid var(--line);border-radius:10px;padding:8px 6px;text-align:center;font-size:.85rem;cursor:pointer}
+.swatch input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.swatch i{display:block;height:22px;border-radius:6px;margin-bottom:5px;border:1px solid rgba(0,0,0,.12)}
+.swatch:has(input:checked){border-color:var(--brand);background:var(--page)}
+.actions{display:grid;gap:10px;margin:14px auto 0;max-width:460px}
+.btn{font:inherit;font-weight:700;border-radius:10px;padding:12px 16px;border:1px solid var(--brand);cursor:pointer;text-align:center;text-decoration:none;display:block}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:transparent;color:var(--brand)}
+.status{min-height:1.6em;margin:0;color:var(--muted);font-size:.9rem;text-align:center;word-break:break-all}
+.linkbox{display:none}
+.linkbox.on{display:block}
+
+/* invitation card */
+.card{--bg:#0f3d35;--ink:#f5ecd2;--accent:#d3ad58;--soft:#b9c9c3;--pat:none;
+  background:var(--bg);color:var(--ink);border-radius:6px;padding:14px;max-width:460px;margin:auto;box-shadow:0 10px 30px rgba(0,0,0,.22)}
+.card[data-t="night"]{--bg:#16203a;--ink:#eef1f8;--accent:#c4cbe0;--soft:#a3adc9}
+.card[data-t="rose"]{--bg:#f3e3df;--ink:#4a1f33;--accent:#a8505f;--soft:#7d5560}
+.card[data-t="gold"]{--bg:#17130d;--ink:#f3e3b3;--accent:#e0b94f;--soft:#b9a56c}
+.card[data-t="white"]{--bg:#fbfaf6;--ink:#2d3b35;--accent:#8a9f8c;--soft:#667a6e}
+.card[data-t="turath"]{--bg:#7a2a1d;--ink:#fbe9c8;--accent:#e6a93a;--soft:#e8c996;
+  --pat:repeating-linear-gradient(45deg,transparent 0 9px,rgba(230,169,58,.16) 9px 10px),repeating-linear-gradient(-45deg,transparent 0 9px,rgba(230,169,58,.16) 9px 10px)}
+.frame{border:1.5px solid var(--accent);padding:6px}
+.inner{border:1px solid var(--accent);padding:34px 22px 30px;text-align:center;display:grid;gap:14px;justify-items:center;background-image:var(--pat)}
+.lead{font-family:"Amiri","Traditional Arabic",serif;font-size:1.15rem;color:var(--soft);margin:0}
+.names{font-family:"Amiri","Traditional Arabic",serif;font-weight:700;font-size:2.5rem;line-height:1.25;margin:0;display:grid;gap:2px;justify-items:center}
+.names .and{font-size:1.1rem;color:var(--bg);background:var(--accent);width:2rem;height:2rem;border-radius:50%;display:grid;place-items:center;line-height:1}
+.orn{display:flex;align-items:center;gap:10px;width:70%}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:var(--accent)}
+.orn b{width:9px;height:9px;background:var(--accent);transform:rotate(45deg)}
+.when{font-size:1.2rem;font-weight:700;margin:0}
+.where{margin:0;color:var(--soft)}
+.msg{margin:0;font-family:"Amiri","Traditional Arabic",serif;font-size:1.15rem;max-width:30ch}
+.rsvp{margin:0;font-size:.9rem;color:var(--soft)}
+
+/* guest view: card only */
+body.view form,body.view .actions,body.view header p{display:none}
+body.view main{grid-template-columns:1fr}
+body.view .preview{position:static}
+body.view .make{display:block}
+.make{display:none;max-width:460px;margin:18px auto 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>دعوتي</h1>
+  <p>اكتب التفاصيل، وتظهر بطاقة الدعوة فوراً.</p>
+</header>
+<main>
+  <form id="f" autocomplete="off" onsubmit="return false">
+    <div class="row">
+      <label>اسم العريس<input id="groom" value="أحمد"></label>
+      <label>اسم العروس<input id="bride" value="مريم"></label>
+    </div>
+    <label>دعوة من (اختياري)<input id="hosts" value="أسرتا الطرفين"></label>
+    <div class="row">
+      <label>التاريخ<input id="date" type="date"></label>
+      <label>الوقت<input id="time" type="time" value="20:00"></label>
+    </div>
+    <label>المكان<input id="venue" value="قاعة النيلين"></label>
+    <label>المدينة أو العنوان<input id="city" value="الخرطوم"></label>
+    <label>نص الدعوة<textarea id="msg">بكل الفرح ندعوكم لمشاركتنا ليلة العمر، وحضوركم يزيدها بهجة.</textarea></label>
+    <label>للتواصل (اختياري)<input id="phone" inputmode="tel" placeholder="رقم الهاتف"></label>
+    <fieldset>
+      <legend>التصميم</legend>
+      <div class="themes">
+        <label class="swatch"><input type="radio" name="t" value="emerald" checked><i style="background:linear-gradient(90deg,#0f3d35 70%,#d3ad58 70%)"></i>زمردي</label>
+        <label class="swatch"><input type="radio" name="t" value="night"><i style="background:linear-gradient(90deg,#16203a 70%,#c4cbe0 70%)"></i>ليلي</label>
+        <label class="swatch"><input type="radio" name="t" value="rose"><i style="background:linear-gradient(90deg,#f3e3df 70%,#a8505f 70%)"></i>وردي</label>
+        <label class="swatch"><input type="radio" name="t" value="gold"><i style="background:linear-gradient(90deg,#17130d 70%,#e0b94f 70%)"></i>ذهبي ملكي</label>
+        <label class="swatch"><input type="radio" name="t" value="white"><i style="background:linear-gradient(90deg,#fbfaf6 70%,#8a9f8c 70%)"></i>أبيض هادئ</label>
+        <label class="swatch"><input type="radio" name="t" value="turath"><i style="background:linear-gradient(90deg,#7a2a1d 70%,#e6a93a 70%)"></i>تراثي</label>
+      </div>
+    </fieldset>
+  </form>
+
+  <section class="preview" aria-label="معاينة الدعوة">
+    <div class="card" id="card" data-t="emerald">
+      <div class="frame"><div class="inner">
+        <p class="lead" id="oHosts"></p>
+        <p class="lead">تتشرف بدعوتكم لحضور حفل زفاف</p>
+        <h2 class="names"><span id="oGroom"></span><span class="and">و</span><span id="oBride"></span></h2>
+        <div class="orn"><b></b></div>
+        <p class="when" id="oWhen"></p>
+        <p class="where" id="oWhere"></p>
+        <p class="msg" id="oMsg"></p>
+        <p class="rsvp" id="oPhone"></p>
+      </div></div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="mk" type="button">اصنع رابط الدعوة</button>
+      <div class="linkbox" id="lb">
+        <p class="status" id="url"></p>
+        <a class="btn primary" id="wa" target="_blank" rel="noopener">أرسل الرابط عبر واتساب</a>
+        <button class="btn ghost" id="copy" type="button" style="width:100%;margin-top:10px">انسخ الرابط</button>
+      </div>
+      <p class="status" id="status" role="status"></p>
+    </div>
+    <div class="make"><a class="btn ghost" id="again" href="">اصنع دعوتك أنت</a></div>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){return document.getElementById(id)};
+  var ids = ["groom","bride","hosts","date","time","venue","city","msg","phone"];
+  var keys = {groom:"g",bride:"b",hosts:"h",date:"d",time:"t",venue:"v",city:"c",msg:"m",phone:"p"};
+
+  function theme(){ return document.querySelector('input[name="t"]:checked').value; }
+  function val(id){return $(id).value.trim()}
+  function whenText(){
+    var d = val("date"), t = val("time"), out = "";
+    if(d){
+      try{ out = new Intl.DateTimeFormat("ar-EG-u-ca-gregory-nu-latn",{weekday:"long",day:"numeric",month:"long",year:"numeric"}).format(new Date(d+"T12:00:00")); }
+      catch(e){ out = d; }
+    }
+    if(t){
+      var p = t.split(":"), h = +p[0];
+      out += (out ? "، " : "") + "الساعة " + (h % 12 || 12) + ":" + p[1] + " " + (h >= 12 ? "مساءً" : "صباحاً");
+    }
+    return out;
+  }
+  function whereText(){ return [val("venue"), val("city")].filter(Boolean).join("، "); }
+  function show(el, text){ el.textContent = text; el.style.display = text ? "" : "none"; }
+  function render(){
+    show($("oHosts"), val("hosts"));
+    $("oGroom").textContent = val("groom") || "العريس";
+    $("oBride").textContent = val("bride") || "العروس";
+    show($("oWhen"), whenText());
+    show($("oWhere"), whereText());
+    show($("oMsg"), val("msg"));
+    show($("oPhone"), val("phone") ? "للتواصل: " + val("phone") : "");
+    $("card").setAttribute("data-t", theme());
+    $("lb").classList.remove("on");
+  }
+
+  /* encode / decode the invitation inside the link itself: no server needed */
+  function encode(){
+    var o = {th: theme()};
+    ids.forEach(function(id){ o[keys[id]] = val(id); });
+    var b64 = btoa(unescape(encodeURIComponent(JSON.stringify(o))));
+    return b64.replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function decode(s){
+    s = s.replace(/-/g,"+").replace(/_/g,"/");
+    while(s.length % 4) s += "=";
+    return JSON.parse(decodeURIComponent(escape(atob(s))));
+  }
+
+  var base = location.href.split("#")[0];
+  $("mk").addEventListener("click", function(){
+    var link = base + "#d=" + encode();
+    $("url").textContent = link;
+    var msg = "دعوة زفاف " + (val("groom")||"") + " و " + (val("bride")||"") + "\n" + link;
+    $("wa").href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    $("lb").classList.add("on");
+    $("lb").dataset.link = link;
+    $("status").textContent = "";
+  });
+  $("copy").addEventListener("click", function(){
+    var link = $("lb").dataset.link, st = $("status");
+    function ok(){ st.textContent = "تم نسخ الرابط"; }
+    function fb(){
+      var ta = document.createElement("textarea"); ta.value = link; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); ok(); }catch(e){ st.textContent = "تعذّر النسخ. انسخ الرابط من الأعلى يدوياً."; }
+      document.body.removeChild(ta);
+    }
+    try{ if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(link).then(ok, fb); } else fb(); }
+    catch(e){ fb(); }
+  });
+
+  ids.forEach(function(id){ $(id).addEventListener("input", render); });
+  document.querySelectorAll('input[name="t"]').forEach(function(r){ r.addEventListener("change", render); });
+
+  var today = new Date(); today.setDate(today.getDate()+30);
+  $("date").value = today.toISOString().slice(0,10);
+
+  /* guest view: opened from a shared link */
+  var h = location.hash;
+  if(h.indexOf("#d=") === 0){
+    try{
+      var o = decode(h.slice(3));
+      ids.forEach(function(id){ $(id).value = o[keys[id]] || ""; });
+      var r = document.querySelector('input[name="t"][value="' + o.th + '"]');
+      if(r) r.checked = true;
+      document.body.classList.add("view");
+      document.title = "دعوة زفاف " + (o.g || "") + " و " + (o.b || "");
+      $("again").href = base;
+    }catch(e){}
+  }
+  render();
+})();
+</script>
+</body>
+</html>
